@@ -12,19 +12,24 @@ alignment coordinates.
 | --- | --- |
 | name | `syri` |
 | command | `taf-syri` |
-| version | `1.7.1-r1` |
+| version | `1.8.0-r1` |
 | kind | `tool` |
-| container | `ghcr.io/taffish/syri:1.7.1-r1` |
-| upstream | SyRI `v1.7.1` |
-| runtime version | `1.7.1` from `syri --version` |
+| container | `ghcr.io/taffish/syri:1.8.0-r1` |
+| upstream | SyRI `v1.8.0` |
+| runtime version | `1.8.0` from `syri --version` |
 
 ## What This App Provides
 
-This app builds SyRI `1.7.1` from the official GitHub release tarball, pinned
+This app builds SyRI `1.8.0` from the official GitHub release tarball, pinned
 by SHA256. It installs the upstream Python package and Cython extensions in a
 container-local virtual environment on `python:3.11-slim-bookworm`. Scientific
 Python dependencies are installed as pinned PyPI wheels for both native
 `linux/amd64` and `linux/arm64` builds.
+
+SyRI `v1.8.0` updates SyRI and `chroder` for newer Python versions and pandas
+2.x. This TAFFISH release keeps the existing Python 3.11 and pandas 2.2.x
+runtime strategy while moving to the upstream version that formally supports
+that dependency line.
 
 The image includes:
 
@@ -112,7 +117,7 @@ This is a normal TAFFISH tool app with command mode enabled. The wrapper is
 intentionally thin:
 
 ```taf
-<taf-app:container:ghcr.io/taffish/syri:1.7.1-r1>
+<taf-app:container:ghcr.io/taffish/syri:1.8.0-r1>
 syri ::*ARGV*::
 ```
 
@@ -136,7 +141,7 @@ samtools.
 This app does not bundle reference genomes, query assemblies, precomputed
 whole-genome alignments, plotsr, Nextflow pipelines, or downstream plotting and
 reporting workflows. Plotsr is maintained as a separate upstream package and is
-not part of SyRI `v1.7.1`.
+not part of SyRI `v1.8.0`.
 
 `minimap2`, `nucmer`, and `samtools` are bundled for convenience and command-mode
 use, but SyRI itself normally consumes their alignment outputs rather than
@@ -154,7 +159,7 @@ The app smoke metadata checks:
 
 - `syri`, `chroder`, `show-snps`, `nucmer`, `minimap2`, `samtools`, and
   `python3` exist;
-- `syri --version` and `chroder --version` report `1.7.1`;
+- `syri --version` and `chroder --version` report `1.8.0`;
 - SyRI and chroder help text is reachable;
 - Python imports cover SyRI and its runtime dependency set;
 - bundled alignment helpers are callable;

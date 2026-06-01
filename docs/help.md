@@ -1,6 +1,6 @@
 taf-syri
 
-TAFFISH wrapper for SyRI 1.7.1, the Synteny and Rearrangement
+TAFFISH wrapper for SyRI 1.8.0, the Synteny and Rearrangement
 Identifier for whole-genome assembly alignments.
 
 Usage:
@@ -88,6 +88,6 @@ Boundaries:
 Upstream:
   Source: https://github.com/schneebergerlab/syri
   Docs: https://schneebergerlab.github.io/syri/
-  Version: 1.7.1
+  Version: 1.8.0
   License: MIT
   Citation: Goel et al. 2019, DOI 10.1186/s13059-019-1911-0

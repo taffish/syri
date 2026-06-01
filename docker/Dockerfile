@@ -1,7 +1,7 @@
 FROM python:3.11-slim-bookworm
 
-ARG SYRI_VERSION=1.7.1
-ARG SYRI_SOURCE_SHA256=37dc0ff99669e1111110843620719d88641075081c3104d37460525146f4705e
+ARG SYRI_VERSION=1.8.0
+ARG SYRI_SOURCE_SHA256=d36f700264e0636d722c783d15e5722792c460235fccb748fbe73c2910a949c8
 ARG CYTHON_VERSION=0.29.37
 ARG NUMPY_VERSION=1.26.4
 ARG PANDAS_VERSION=2.2.3
@@ -76,7 +76,7 @@ RUN set -eux; \
     tar -xzf syri.tar.gz --strip-components=1; \
     /opt/syri/venv/bin/python -m pip install --no-cache-dir --no-build-isolation --no-deps .; \
     mkdir -p /opt/syri/share/doc/syri /opt/syri/share/licenses/syri /opt/syri/share/syri; \
-    cp -a README.md README.rst example test /opt/syri/share/doc/syri/; \
+    cp -a README.md example test /opt/syri/share/doc/syri/; \
     cp -a syri/scripts /opt/syri/share/syri/scripts; \
     install -m 0644 LICENSE /opt/syri/share/licenses/syri/LICENSE; \
     ln -sf /opt/syri/venv/bin/syri /usr/local/bin/syri; \
@@ -91,7 +91,7 @@ RUN set -eux; \
     chroder --version | grep -Fx "${SYRI_VERSION}" >/dev/null; \
     syri -h 2>&1 | grep -F "Input Files" >/dev/null; \
     chroder -h 2>&1 | grep -F "coords" >/dev/null; \
-    python3 -c 'import syri, numpy, pandas, scipy, psutil, igraph, pysam, pulp, longestrunsubsequence; assert syri.__version__ == "1.7.1"'; \
+    python3 -c 'import syri, numpy, pandas, scipy, psutil, igraph, pysam, pulp, longestrunsubsequence; assert syri.__version__ == "1.8.0"'; \
     command -v show-snps >/dev/null; \
     command -v nucmer >/dev/null; \
     minimap2 --version >/dev/null; \
