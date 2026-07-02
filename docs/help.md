@@ -1,6 +1,6 @@
 taf-syri
 
-TAFFISH wrapper for SyRI 1.8.0, the Synteny and Rearrangement
+TAFFISH wrapper for SyRI 1.8.2, the Synteny and Rearrangement
 Identifier for whole-genome assembly alignments.
 
 Usage:
@@ -23,12 +23,6 @@ Wrapper options:
 
 Default command:
   syri
-
-Common commands:
-  taf-syri -- --version
-  taf-syri -- --help
-  taf-syri syri --version
-  taf-syri chroder --version
 
 Minimal table-input example:
   taf-syri syri \
@@ -69,7 +63,7 @@ Notes:
   detection.
 
   The image includes syri, chroder, show-snps/nucmer from MUMmer, minimap2,
-  samtools, Python, NumPy, pandas, SciPy, psutil, igraph, pysam, PuLP, and
+  samtools, Python, NumPy, pandas, SciPy, psutil, igraph, pysam, and
   longestrunsubsequence.
 
   Because command_mode is enabled, a first non-option argument is treated as
@@ -79,7 +73,10 @@ Notes:
 Boundaries:
   Reference genomes, query assemblies, prepared whole-genome alignments,
   plotsr, Nextflow pipelines, and downstream plotting/reporting workflows are
-  not bundled as SyRI app data or workflows.
+  not bundled as SyRI app data or workflows. The supported upstream command
+  surface is syri and chroder; auxiliary source scripts that upstream does not
+  install as console entry points are copied for provenance but are not stable
+  TAFFISH commands.
 
   Large genomes can require substantial memory and runtime. Smoke tests use
   only tiny synthetic coordinate fixtures and do not validate biological
@@ -88,6 +85,6 @@ Boundaries:
 Upstream:
   Source: https://github.com/schneebergerlab/syri
   Docs: https://schneebergerlab.github.io/syri/
-  Version: 1.8.0
+  Version: 1.8.2
   License: MIT
   Citation: Goel et al. 2019, DOI 10.1186/s13059-019-1911-0

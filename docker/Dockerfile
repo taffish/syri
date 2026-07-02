@@ -1,7 +1,7 @@
 FROM python:3.11-slim-bookworm
 
-ARG SYRI_VERSION=1.8.0
-ARG SYRI_SOURCE_SHA256=d36f700264e0636d722c783d15e5722792c460235fccb748fbe73c2910a949c8
+ARG SYRI_VERSION=1.8.2
+ARG SYRI_SOURCE_SHA256=ef3fb80df7a0b331c934603f8471aee8f78c2c28c8ba8b9a22cc7a96d8786ac1
 ARG CYTHON_VERSION=0.29.37
 ARG NUMPY_VERSION=1.26.4
 ARG PANDAS_VERSION=2.2.3
@@ -14,7 +14,6 @@ ARG PSUTIL_VERSION=6.1.1
 ARG IGRAPH_VERSION=0.11.8
 ARG TEXTTABLE_VERSION=1.7.0
 ARG PYSAM_VERSION=0.22.1
-ARG PULP_VERSION=2.9.0
 ARG LRS_VERSION=1.0.1
 ARG LRS_WHEEL_SHA256=202da0be7e5d862589f249edb48191e9f27193c05041170d3838f160e5063412
 ARG DEBIAN_MIRROR=http://deb.debian.org/debian
@@ -62,8 +61,7 @@ RUN set -eux; \
       "psutil==${PSUTIL_VERSION}" \
       "igraph==${IGRAPH_VERSION}" \
       "texttable==${TEXTTABLE_VERSION}" \
-      "pysam==${PYSAM_VERSION}" \
-      "pulp==${PULP_VERSION}"; \
+      "pysam==${PYSAM_VERSION}"; \
     curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL \
       "https://files.pythonhosted.org/packages/42/0d/edf67a8ec260ce1181f2ccbd677b82f9c2da7014ffd68effaf60094cb8b8/longestrunsubsequence-${LRS_VERSION}-py3-none-any.whl" \
       -o "/tmp/longestrunsubsequence-${LRS_VERSION}-py3-none-any.whl"; \
@@ -91,7 +89,7 @@ RUN set -eux; \
     chroder --version | grep -Fx "${SYRI_VERSION}" >/dev/null; \
     syri -h 2>&1 | grep -F "Input Files" >/dev/null; \
     chroder -h 2>&1 | grep -F "coords" >/dev/null; \
-    python3 -c 'import syri, numpy, pandas, scipy, psutil, igraph, pysam, pulp, longestrunsubsequence; assert syri.__version__ == "1.8.0"'; \
+    python3 -c 'import syri, numpy, pandas, scipy, psutil, igraph, pysam, longestrunsubsequence; assert syri.__version__ == "1.8.2"'; \
     command -v show-snps >/dev/null; \
     command -v nucmer >/dev/null; \
     minimap2 --version >/dev/null; \

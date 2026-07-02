@@ -12,31 +12,31 @@ alignment coordinates.
 | --- | --- |
 | name | `syri` |
 | command | `taf-syri` |
-| version | `1.8.0-r1` |
+| version | `1.8.2-r1` |
 | kind | `tool` |
-| container | `ghcr.io/taffish/syri:1.8.0-r1` |
-| upstream | SyRI `v1.8.0` |
-| runtime version | `1.8.0` from `syri --version` |
+| container | `ghcr.io/taffish/syri:1.8.2-r1` |
+| upstream | SyRI `v1.8.2` |
+| runtime version | `1.8.2` from `syri --version` |
 
 ## What This App Provides
 
-This app builds SyRI `1.8.0` from the official GitHub release tarball, pinned
+This app builds SyRI `1.8.2` from the official GitHub release tarball, pinned
 by SHA256. It installs the upstream Python package and Cython extensions in a
 container-local virtual environment on `python:3.11-slim-bookworm`. Scientific
 Python dependencies are installed as pinned PyPI wheels for both native
 `linux/amd64` and `linux/arm64` builds.
 
-SyRI `v1.8.0` updates SyRI and `chroder` for newer Python versions and pandas
-2.x. This TAFFISH release keeps the existing Python 3.11 and pandas 2.2.x
-runtime strategy while moving to the upstream version that formally supports
-that dependency line.
+SyRI `v1.8.2` is an upstream bugfix release after `v1.8.0`; the upstream
+release note says it fixes inconsistent output ordering in certain scenarios.
+This TAFFISH release keeps the existing Python 3.11 and pandas 2.2.x runtime
+strategy while moving to the latest upstream tag.
 
 The image includes:
 
 - `syri` as the default upstream command;
 - `chroder`, SyRI's pseudochromosome helper command;
 - Python runtime modules used by SyRI: NumPy, pandas, SciPy, psutil, igraph,
-  pysam, PuLP, Cython-built SyRI extensions, and `longestrunsubsequence`;
+  pysam, Cython-built SyRI extensions, and `longestrunsubsequence`;
 - convenience alignment/helper tools commonly used with SyRI inputs:
   `show-snps` and `nucmer` from MUMmer, plus `minimap2` and `samtools`;
 - upstream README, examples, tests, scripts, and MIT license under `/opt/syri`.
@@ -117,7 +117,7 @@ This is a normal TAFFISH tool app with command mode enabled. The wrapper is
 intentionally thin:
 
 ```taf
-<taf-app:container:ghcr.io/taffish/syri:1.8.0-r1>
+<taf-app:container:ghcr.io/taffish/syri:1.8.2-r1>
 syri ::*ARGV*::
 ```
 
@@ -132,7 +132,7 @@ passes option-leading arguments to the default `syri` command.
 The image is intended for native `linux/amd64` and `linux/arm64` builds. SyRI is
 a Python/Cython package; this app compiles the SyRI extensions during image
 build and installs pinned wheels for NumPy, SciPy, pandas, igraph, pysam,
-psutil, PuLP, Cython, and `longestrunsubsequence`. Debian packages are used for
+psutil, Cython, and `longestrunsubsequence`. Debian packages are used for
 the compiler toolchain and external helper commands: MUMmer, minimap2, and
 samtools.
 
@@ -141,7 +141,13 @@ samtools.
 This app does not bundle reference genomes, query assemblies, precomputed
 whole-genome alignments, plotsr, Nextflow pipelines, or downstream plotting and
 reporting workflows. Plotsr is maintained as a separate upstream package and is
-not part of SyRI `v1.8.0`.
+not part of SyRI `v1.8.2`.
+
+The stable command surface is the upstream `syri` and `chroder` console scripts
+plus bundled alignment/helper executables. The upstream source tree also
+contains auxiliary scripts that are copied for provenance under `/opt/syri`, but
+scripts that are not installed as upstream entry points are not treated as
+stable TAFFISH commands or used to expand the default dependency set.
 
 `minimap2`, `nucmer`, and `samtools` are bundled for convenience and command-mode
 use, but SyRI itself normally consumes their alignment outputs rather than
@@ -159,7 +165,7 @@ The app smoke metadata checks:
 
 - `syri`, `chroder`, `show-snps`, `nucmer`, `minimap2`, `samtools`, and
   `python3` exist;
-- `syri --version` and `chroder --version` report `1.8.0`;
+- `syri --version` and `chroder --version` report `1.8.2`;
 - SyRI and chroder help text is reachable;
 - Python imports cover SyRI and its runtime dependency set;
 - bundled alignment helpers are callable;

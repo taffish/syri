@@ -1,2 +1,2 @@
-<taf-app:container:ghcr.io/taffish/syri:1.8.0-r1>
+<taf-app:container:ghcr.io/taffish/syri:1.8.2-r1>
 syri ::*ARGV*::
