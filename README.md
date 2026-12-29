@@ -1,45 +1,33 @@
-# taf-syri
+# SyRI
 
-TAFFISH wrapper for [SyRI](https://github.com/schneebergerlab/syri), the
-Synteny and Rearrangement Identifier for pairwise whole-genome assembly
-comparisons. SyRI identifies syntenic regions, inversions, translocations,
-duplications, local variants, and unaligned regions from whole-genome
-alignment coordinates.
+SyRI identifies syntenic regions, rearrangements and local sequence variants in pairwise genome alignments.
 
-## Package Identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-| Field | Value |
-| --- | --- |
-| name | `syri` |
-| command | `taf-syri` |
-| version | `1.8.2-r1` |
-| kind | `tool` |
-| container | `ghcr.io/taffish/syri:1.8.2-r1` |
-| upstream | SyRI `v1.8.2` |
-| runtime version | `1.8.2` from `syri --version` |
+**TAFFISH Tool** · `syri` · `1.8.2-r1` · [Upstream](https://schneebergerlab.github.io/syri/) · [TAFFISH Hub](https://taffish.github.io/en/apps/syri/1.8.2-r1/)
 
-## What This App Provides
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-This app builds SyRI `1.8.2` from the official GitHub release tarball, pinned
-by SHA256. It installs the upstream Python package and Cython extensions in a
-container-local virtual environment on `python:3.11-slim-bookworm`. Scientific
-Python dependencies are installed as pinned PyPI wheels for both native
-`linux/amd64` and `linux/arm64` builds.
+## Installation
 
-SyRI `v1.8.2` is an upstream bugfix release after `v1.8.0`; the upstream
-release note says it fixes inconsistent output ordering in certain scenarios.
-This TAFFISH release keeps the existing Python 3.11 and pandas 2.2.x runtime
-strategy while moving to the latest upstream tag.
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-The image includes:
+Container platforms: `linux/amd64`, `linux/arm64`.
 
-- `syri` as the default upstream command;
-- `chroder`, SyRI's pseudochromosome helper command;
-- Python runtime modules used by SyRI: NumPy, pandas, SciPy, psutil, igraph,
-  pysam, Cython-built SyRI extensions, and `longestrunsubsequence`;
-- convenience alignment/helper tools commonly used with SyRI inputs:
-  `show-snps` and `nucmer` from MUMmer, plus `minimap2` and `samtools`;
-- upstream README, examples, tests, scripts, and MIT license under `/opt/syri`.
+```sh
+taf update
+taf install syri 1.8.2-r1
+```
+
+## Quick Start
+
+Supply matching `ref.fa`, `qry.fa` and `alignments.paf` with CIGAR information. Reserve prefix `sample.`.
+
+```sh
+taf-syri-v1.8.2-r1 syri -c alignments.paf -F P --cigar -r ref.fa -q qry.fa --prefix sample.
+```
+
+Inspect the SyRI outputs with the `sample.` prefix.
 
 ## Usage
 
@@ -99,19 +87,7 @@ Run `chroder`:
 taf-syri chroder alignments.tsv ref.fa qry.fa -F T -o pseudochrom
 ```
 
-## Inputs And Outputs
-
-SyRI expects a whole-genome assembly alignment that has already been generated.
-Accepted input formats are table (`-F T`), SAM (`-F S`), BAM (`-F B`), and PAF
-(`-F P`). For local SNP/indel identification from non-CIGAR table/MUMmer input,
-SyRI also needs a MUMmer `.delta` file and `show-snps`.
-
-Typical SyRI outputs include `syri.out`, `syri.vcf`, `syri.summary`,
-`synOut.txt`, `invOut.txt`, translocation/duplication files, `sv.txt`,
-`snps.txt`, and `notAligned.txt`, depending on `--novcf`, `-k`, `--nosr`,
-`--nosv`, and `--nosnp`.
-
-## Command Mode
+### Command Mode
 
 This is a normal TAFFISH tool app with command mode enabled. The wrapper is
 intentionally thin:
@@ -127,7 +103,84 @@ the container, use `taf-syri syri ...` for explicit SyRI calls and
 `taf-syri samtools ...` for bundled helper tools. The form `taf-syri -- --help`
 passes option-leading arguments to the default `syri` command.
 
-## Platform Notes
+### TAFFISH help
+
+```sh
+taf-syri-v1.8.2-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/syri/1.8.2-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+SyRI expects a whole-genome assembly alignment that has already been generated.
+Accepted input formats are table (`-F T`), SAM (`-F S`), BAM (`-F B`), and PAF
+(`-F P`). For local SNP/indel identification from non-CIGAR table/MUMmer input,
+SyRI also needs a MUMmer `.delta` file and `show-snps`.
+
+Typical SyRI outputs include `syri.out`, `syri.vcf`, `syri.summary`,
+`synOut.txt`, `invOut.txt`, translocation/duplication files, `sv.txt`,
+`snps.txt`, and `notAligned.txt`, depending on `--novcf`, `-k`, `--nosr`,
+`--nosv`, and `--nosnp`.
+
+## Technical Details
+
+Release: [v1.8.2-r1](https://github.com/taffish/syri/tree/v1.8.2-r1) · [Package manifest](https://github.com/taffish/syri/blob/47149860e42dc3f6bb4fbc0f71180e8c2c3c0c71/taffish.toml) · Image: `ghcr.io/taffish/syri:1.8.2-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [SyRI](https://github.com/schneebergerlab/syri), the
+Synteny and Rearrangement Identifier for pairwise whole-genome assembly
+comparisons. SyRI identifies syntenic regions, inversions, translocations,
+duplications, local variants, and unaligned regions from whole-genome
+alignment coordinates.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+| Field | Value |
+| --- | --- |
+| name | `syri` |
+| command | `taf-syri` |
+| version | `1.8.2-r1` |
+| kind | `tool` |
+| container | `ghcr.io/taffish/syri:1.8.2-r1` |
+| upstream | SyRI `v1.8.2` |
+| runtime version | `1.8.2` from `syri --version` |
+
+</details>
+
+<details>
+<summary>What This App Provides</summary>
+
+This app builds SyRI `1.8.2` from the official GitHub release tarball, pinned
+by SHA256. It installs the upstream Python package and Cython extensions in a
+container-local virtual environment on `python:3.11-slim-bookworm`. Scientific
+Python dependencies are installed as pinned PyPI wheels for both native
+`linux/amd64` and `linux/arm64` builds.
+
+SyRI `v1.8.2` is an upstream bugfix release after `v1.8.0`; the upstream
+release note says it fixes inconsistent output ordering in certain scenarios.
+This TAFFISH release keeps the existing Python 3.11 and pandas 2.2.x runtime
+strategy while moving to the latest upstream tag.
+
+The image includes:
+
+- `syri` as the default upstream command;
+- `chroder`, SyRI's pseudochromosome helper command;
+- Python runtime modules used by SyRI: NumPy, pandas, SciPy, psutil, igraph,
+  pysam, Cython-built SyRI extensions, and `longestrunsubsequence`;
+- convenience alignment/helper tools commonly used with SyRI inputs:
+  `show-snps` and `nucmer` from MUMmer, plus `minimap2` and `samtools`;
+- upstream README, examples, tests, scripts, and MIT license under `/opt/syri`.
+
+</details>
+
+<details>
+<summary>Platform Notes</summary>
 
 The image is intended for native `linux/amd64` and `linux/arm64` builds. SyRI is
 a Python/Cython package; this app compiles the SyRI extensions during image
@@ -136,7 +189,10 @@ psutil, Cython, and `longestrunsubsequence`. Debian packages are used for
 the compiler toolchain and external helper commands: MUMmer, minimap2, and
 samtools.
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 This app does not bundle reference genomes, query assemblies, precomputed
 whole-genome alignments, plotsr, Nextflow pipelines, or downstream plotting and
@@ -159,7 +215,10 @@ Chromosome IDs should be non-numeric strings, and homologous chromosomes should
 represent the same strand unless the query is corrected first. These are
 upstream biological/input assumptions, not container limitations.
 
-## Smoke Coverage
+</details>
+
+<details>
+<summary>Smoke Coverage</summary>
 
 The app smoke metadata checks:
 
@@ -178,7 +237,15 @@ helper availability, and a minimal deterministic run. They do not validate
 large-genome performance, all structural rearrangement classes, full MUMmer
 delta SNP calling, or biological correctness on real assemblies.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
 
 - Source: <https://github.com/schneebergerlab/syri>
 - Documentation: <https://schneebergerlab.github.io/syri/>
@@ -186,3 +253,7 @@ delta SNP calling, or biological correctness on real assemblies.
 - Citation: Goel et al. 2019, "SyRI: finding genomic rearrangements and local
   sequence differences from whole-genome assemblies", DOI
   `10.1186/s13059-019-1911-0`
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
