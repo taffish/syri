@@ -8,6 +8,10 @@ SyRI identifies syntenic regions, rearrangements and local sequence variants in 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+SyRI 1.8.2 defaults to `syri` for comparing aligned assemblies. The companion `chroder` prepares pseudochromosomes. `minimap2` and `nucmer` are aligners. `show-snps` reports variants from alignment results. The plotsr visualization package is separate.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
