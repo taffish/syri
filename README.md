@@ -2,9 +2,14 @@
 
 SyRI identifies syntenic regions, rearrangements and local sequence variants in pairwise genome alignments.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+SyRI is developed by the [SyRI project](https://schneebergerlab.github.io/syri/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `syri` · `1.8.2-r1` · [Upstream](https://schneebergerlab.github.io/syri/) · [TAFFISH Hub](https://taffish.github.io/en/apps/syri/1.8.2-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `syri` · `1.8.2-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/syri/1.8.2-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/syri) and [GHCR](https://github.com/taffish/syri/pkgs/container/syri).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
